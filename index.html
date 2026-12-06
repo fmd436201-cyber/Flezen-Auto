@@ -8,7 +8,6 @@
     <meta property="og:description" content="Click to open Mini App and watch full video!" />
     <meta property="og:image" content="https://via.placeholder.com/640x360/090d16/38bdf8?text=Viral+Video+Hub" />
     
-    <!-- প্রিমিয়াম বাংলা ও ইংরেজি ফন্ট -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -19,9 +18,6 @@
             --bg-dark: #060913;
             --card-bg: rgba(17, 24, 39, 0.75);
             --border-glass: rgba(255, 255, 255, 0.08);
-            --accent-cyan: #06b6d4;
-            --accent-blue: #3b82f6;
-            --accent-emerald: #10b981;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
         }
@@ -100,11 +96,7 @@
             50% { transform: scale(1.05); box-shadow: 0 0 32px rgba(56, 189, 248, 0.45); }
         }
 
-        .icon-ring svg {
-            width: 32px;
-            height: 32px;
-            stroke: #38bdf8;
-        }
+        .icon-ring svg { width: 32px; height: 32px; stroke: #38bdf8; }
 
         .pill-tag {
             display: inline-block;
@@ -137,7 +129,6 @@
         }
 
         .unlock-btn {
-            position: relative;
             width: 100%;
             padding: 15px 20px;
             border: none;
@@ -155,15 +146,6 @@
             transition: all 0.25s ease;
         }
 
-        .unlock-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px -5px rgba(6, 182, 212, 0.65);
-        }
-
-        .unlock-btn:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
         .unlock-btn:disabled {
             background: #1e293b;
             color: #64748b;
@@ -171,12 +153,7 @@
             cursor: not-allowed;
         }
 
-        /* কাউন্টডাউন ও সতর্কবার্তা */
-        #progress-wrapper {
-            display: none;
-            margin-top: 20px;
-            text-align: center;
-        }
+        #progress-wrapper { display: none; margin-top: 20px; text-align: center; }
 
         .progress-track {
             width: 100%;
@@ -195,12 +172,7 @@
             transition: width 0.5s ease;
         }
 
-        #timer-text {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #fbbf24;
-            line-height: 1.4;
-        }
+        #timer-text { font-size: 13.5px; font-weight: 600; color: #fbbf24; line-height: 1.4; }
 
         .error-alert {
             color: #f87171 !important;
@@ -229,13 +201,9 @@
             padding: 14px 16px;
             border-bottom: 1px solid var(--border-glass);
             margin-bottom: 16px;
-        }
-
-        .brand-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
         }
 
         .brand-title {
@@ -259,37 +227,6 @@
             border-radius: 99px;
         }
 
-        .search-box {
-            position: relative;
-            width: 100%;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: rgba(30, 41, 59, 0.65);
-            border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            padding: 10px 14px 10px 38px;
-            color: #f8fafc;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .search-box input:focus {
-            border-color: rgba(56, 189, 248, 0.5);
-        }
-
-        .search-box svg {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 16px;
-            height: 16px;
-            stroke: #64748b;
-        }
-
         .video-list {
             display: flex;
             flex-direction: column;
@@ -303,7 +240,6 @@
             border-radius: 18px;
             overflow: hidden;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .video-card.highlighted {
@@ -336,57 +272,34 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.35s ease;
-        }
-
-        .video-card:hover .thumb-wrap img {
-            transform: scale(1.03);
         }
 
         .thumb-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(6, 9, 19, 0.8) 0%, transparent 50%);
+            background: linear-gradient(to top, rgba(6, 9, 19, 0.7) 0%, transparent 50%);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .center-play-icon {
-            width: 50px;
-            height: 50px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.9);
+            background: rgba(16, 185, 129, 0.92);
             backdrop-filter: blur(4px);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
         }
 
-        .center-play-icon svg {
-            width: 22px;
-            height: 22px;
-            fill: #fff;
-            margin-left: 3px;
-        }
+        .center-play-icon svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
 
-        .card-body {
-            padding: 15px;
-        }
+        .card-body { padding: 12px 14px; }
 
-        .v-title {
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.45;
-            margin-bottom: 14px;
-            color: #f1f5f9;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 10px;
-        }
+        .btn-group { display: flex; gap: 10px; }
 
         .play-btn {
             flex: 2.2;
@@ -402,10 +315,7 @@
             font-weight: 700;
             font-size: 14.5px;
             box-shadow: 0 6px 15px -3px rgba(16, 185, 129, 0.4);
-            transition: opacity 0.2s;
         }
-
-        .play-btn:active { opacity: 0.85; }
 
         .share-btn {
             flex: 1;
@@ -421,10 +331,7 @@
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
-            transition: background 0.2s;
         }
-
-        .share-btn:active { background: rgba(71, 85, 105, 0.9); }
 
         .empty-state {
             text-align: center;
@@ -436,7 +343,6 @@
 </head>
 <body>
 
-    <!-- ================= ২৪ ঘণ্টার প্রিমিয়াম লক স্ক্রিন ================= -->
     <div id="ad-lock-screen">
         <div class="lock-card">
             <div class="icon-ring">
@@ -447,7 +353,7 @@
             </div>
             <span class="pill-tag">24 Hours Free Access</span>
             <h2>ভিডিও আনলক করুন</h2>
-            <p>সকল এক্সক্লুসিভ ভিডিও দেখতে নিচের বাটনে ক্লিক করে বিজ্ঞাপন পেজে **অন্তত ১০ সেকেন্ড** অপেক্ষা করুন। একবার আনলক করলে ২৪ ঘণ্টা সব ভিডিও ফ্রি দেখতে পারবেন।</p>
+            <p>সকল এক্সক্লুসিভ ভিডিও দেখতে নিচের বাটনে ক্লিক করে বিজ্ঞাপন পেজে অন্তত ১০ সেকেন্ড অপেক্ষা করুন। একবার আনলক করলে ২৪ ঘণ্টা সব ভিডিও ফ্রি দেখতে পারবেন।</p>
             
             <button id="watch-ad-btn" class="unlock-btn" onclick="startAdProcess()">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -465,28 +371,18 @@
         </div>
     </div>
 
-    <!-- ================= ভিডিও হোম পেজ ================= -->
     <div id="video-home">
         <div class="top-bar">
-            <div class="brand-row">
-                <div class="brand-title">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                        <line x1="7" y1="2" x2="7" y2="22"></line>
-                        <line x1="17" y1="2" x2="17" y2="22"></line>
-                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                    </svg>
-                    <span>Viral Video Hub</span>
-                </div>
-                <span class="status-pill">● Unlocked 24h</span>
-            </div>
-            <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <div class="brand-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                    <line x1="7" y1="2" x2="7" y2="22"></line>
+                    <line x1="17" y1="2" x2="17" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
                 </svg>
-                <input type="text" id="search-input" placeholder="ভিডিওর নাম লিখে খুঁজুন..." oninput="filterVideos()">
+                <span>Viral Video Hub</span>
             </div>
+            <span class="status-pill">● Unlocked 24h</span>
         </div>
 
         <div class="video-list" id="video-container">
@@ -505,9 +401,8 @@
         const MINI_APP_SHORT_NAME = "app";
         const FIREBASE_DB_URL = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app/videos.json";
         const UNLOCK_DURATION = 24 * 60 * 60 * 1000;
-        const REQUIRED_AD_TIME = 10; // ইউজারকে অ্যাড পেজে অন্তত ১০ সেকেন্ড থাকতে হবে
+        const REQUIRED_AD_TIME = 10;
 
-        let allVideosCache = [];
         let adStartTime = 0;
         let isWaitingForAd = false;
         let checkTimer = null;
@@ -515,7 +410,6 @@
         const urlParams = new URLSearchParams(window.location.search);
         const vId = urlParams.get('v');
 
-        // ব্রাউজারে ওপেন হলে সরাসরি মিনি অ্যাপে রিডাইরেক্ট করবে
         if (!window.Telegram?.WebApp?.initData && vId) {
             window.location.href = `https://t.me/${BOT_USERNAME}/${MINI_APP_SHORT_NAME}?startapp=${vId}`;
         }
@@ -534,7 +428,6 @@
             }
         }
 
-        // ইউজার অ্যাড পেজ থেকে আগেভাগে ব্যাক করলে ধরে ফেলার ইভেন্ট
         document.addEventListener("visibilitychange", () => {
             if (!isWaitingForAd) return;
 
@@ -543,37 +436,28 @@
             const timerText = document.getElementById("timer-text");
 
             if (document.hidden) {
-                // ইউজার অ্যাড পেজে চলে গেছে — সময় গণনা শুরু
                 adStartTime = Date.now();
-            } else {
-                // ইউজার মিনি অ্যাপে ফিরে এসেছে — চেক করা কত সেকেন্ড অ্যাড পেজে ছিল
-                if (adStartTime > 0) {
-                    const timeSpentSec = Math.floor((Date.now() - adStartTime) / 1000);
-                    
-                    if (timeSpentSec >= REQUIRED_AD_TIME) {
-                        // সফলভাবে ১০ সেকেন্ড অ্যাড দেখেছে!
-                        isWaitingForAd = false;
-                        clearInterval(checkTimer);
-                        progressBar.style.width = "100%";
-                        timerText.classList.remove("error-alert");
-                        timerText.innerText = "✅ ভেরিফিকেশন সফল! ভিডিও আনলক হচ্ছে...";
-                        
-                        setTimeout(() => {
-                            localStorage.setItem("hub_unlock_24h", Date.now().toString());
-                            checkAccess();
-                        }, 600);
-                    } else {
-                        // ১০ সেকেন্ড পূর্ণ হওয়ার আগেই ব্যাক করেছে!
-                        isWaitingForAd = false;
-                        adStartTime = 0;
-                        clearInterval(checkTimer);
-                        
-                        btn.disabled = false;
-                        btn.innerHTML = `<span>আবার বিজ্ঞাপন দেখুন (Retry)</span>`;
-                        progressBar.style.width = "0%";
-                        timerText.classList.add("error-alert");
-                        timerText.innerText = `⚠️ আপনি মাত্র ${timeSpentSec} সেকেন্ড পর ব্যাক করেছেন! আনলক করতে অ্যাড পেজে অন্তত ${REQUIRED_AD_TIME} সেকেন্ড অপেক্ষা করুন।`;
-                    }
+            } else if (adStartTime > 0) {
+                const timeSpentSec = Math.floor((Date.now() - adStartTime) / 1000);
+                if (timeSpentSec >= REQUIRED_AD_TIME) {
+                    isWaitingForAd = false;
+                    clearInterval(checkTimer);
+                    progressBar.style.width = "100%";
+                    timerText.classList.remove("error-alert");
+                    timerText.innerText = "✅ ভেরিফিকেশন সফল! ভিডিও আনলক হচ্ছে...";
+                    setTimeout(() => {
+                        localStorage.setItem("hub_unlock_24h", Date.now().toString());
+                        checkAccess();
+                    }, 600);
+                } else {
+                    isWaitingForAd = false;
+                    adStartTime = 0;
+                    clearInterval(checkTimer);
+                    btn.disabled = false;
+                    btn.innerHTML = `<span>আবার বিজ্ঞাপন দেখুন (Retry)</span>`;
+                    progressBar.style.width = "0%";
+                    timerText.classList.add("error-alert");
+                    timerText.innerText = `⚠️ আপনি মাত্র ${timeSpentSec} সেকেন্ড পর ব্যাক করেছেন! আনলক করতে অ্যাড পেজে অন্তত ${REQUIRED_AD_TIME} সেকেন্ড অপেক্ষা করুন।`;
                 }
             }
         });
@@ -585,7 +469,7 @@
             const timerText = document.getElementById("timer-text");
 
             isWaitingForAd = true;
-            adStartTime = Date.now(); // যদি ইন-অ্যাপ ব্রাউজার ওপেন হয় তার ব্যাকআপ টাইম
+            adStartTime = Date.now();
 
             if (tg && tg.openLink) tg.openLink(AD_DIRECT_LINK);
             else window.open(AD_DIRECT_LINK, "_blank");
@@ -596,14 +480,12 @@
             timerText.classList.remove("error-alert");
             timerText.innerText = `বিজ্ঞাপন পেজে অন্তত ${REQUIRED_AD_TIME} সেকেন্ড থাকুন...`;
 
-            // ব্যাকগ্রাউন্ডে থাকা অবস্থায় প্রগ্রেস বার আপডেট
             clearInterval(checkTimer);
             checkTimer = setInterval(() => {
                 if (document.hidden && adStartTime > 0) {
                     const elapsed = Math.floor((Date.now() - adStartTime) / 1000);
                     const percent = Math.min((elapsed / REQUIRED_AD_TIME) * 100, 100);
                     progressBar.style.width = `${percent}%`;
-                    
                     if (elapsed >= REQUIRED_AD_TIME) {
                         isWaitingForAd = false;
                         clearInterval(checkTimer);
@@ -614,69 +496,14 @@
             }, 1000);
         }
 
-        function shareVideo(videoId, title) {
+        function shareVideo(videoId) {
             const previewUrl = `${window.location.origin}/?v=${videoId}`;
-            const tgShareLink = `https://t.me/share/url?url=${encodeURIComponent(previewUrl)}&text=${encodeURIComponent("🎬 " + title)}`;
+            const tgShareLink = `https://t.me/share/url?url=${encodeURIComponent(previewUrl)}&text=${encodeURIComponent("🎬 Watch Full Video")}`;
             if (tg && tg.openTelegramLink) tg.openTelegramLink(tgShareLink);
             else {
                 navigator.clipboard.writeText(previewUrl);
                 alert("লিংক কপি হয়েছে: " + previewUrl);
             }
-        }
-
-        function renderVideoCards(videos) {
-            const container = document.getElementById("video-container");
-            if (!videos || videos.length === 0) {
-                container.innerHTML = `<div class="empty-state">কোনো ভিডিও পাওয়া যায়নি।</div>`;
-                return;
-            }
-
-            container.innerHTML = "";
-            videos.forEach(video => {
-                const safeTitle = video.title.replace(/'/g, "\\'");
-                container.innerHTML += `
-                    <div class="video-card ${video.isTarget ? 'highlighted' : ''}">
-                        ${video.isTarget ? '<div class="selected-banner">⭐ আপনি এই ভিডিওটি সিলেক্ট করেছেন</div>' : ''}
-                        <a href="${video.link}" target="_blank" class="thumb-wrap">
-                            <img src="${video.thumbnail}" alt="${video.title}" loading="lazy">
-                            <div class="thumb-overlay">
-                                <div class="center-play-icon">
-                                    <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                </div>
-                            </div>
-                        </a>
-                        <div class="card-body">
-                            <div class="v-title">${video.title}</div>
-                            <div class="btn-group">
-                                <a href="${video.link}" target="_blank" class="play-btn">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                                    <span>Play Video</span>
-                                </a>
-                                <button class="share-btn" onclick="shareVideo('${video.id}', '${safeTitle}')">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="18" cy="5" r="3"></circle>
-                                        <circle cx="6" cy="12" r="3"></circle>
-                                        <circle cx="18" cy="19" r="3"></circle>
-                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                    </svg>
-                                    <span>Share</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function filterVideos() {
-            const query = document.getElementById("search-input").value.toLowerCase().trim();
-            if (!query) {
-                renderVideoCards(allVideosCache);
-                return;
-            }
-            const filtered = allVideosCache.filter(v => v.title.toLowerCase().includes(query));
-            renderVideoCards(filtered);
         }
 
         async function loadVideos() {
@@ -700,8 +527,40 @@
                     }
                 }
 
-                allVideosCache = videos;
-                renderVideoCards(videos);
+                container.innerHTML = "";
+                videos.forEach(video => {
+                    container.innerHTML += `
+                        <div class="video-card ${video.isTarget ? 'highlighted' : ''}">
+                            ${video.isTarget ? '<div class="selected-banner">⭐ আপনি এই ভিডিওটি সিলেক্ট করেছেন</div>' : ''}
+                            <a href="${video.link}" target="_blank" class="thumb-wrap">
+                                <img src="${video.thumbnail}" alt="Video Thumbnail" loading="lazy">
+                                <div class="thumb-overlay">
+                                    <div class="center-play-icon">
+                                        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <div class="btn-group">
+                                    <a href="${video.link}" target="_blank" class="play-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                        <span>Play Video</span>
+                                    </a>
+                                    <button class="share-btn" onclick="shareVideo('${video.id}')">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="18" cy="5" r="3"></circle>
+                                            <circle cx="6" cy="12" r="3"></circle>
+                                            <circle cx="18" cy="19" r="3"></circle>
+                                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                        </svg>
+                                        <span>Share</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
             } catch (err) {
                 container.innerHTML = `<div class="empty-state" style="color:#ef4444;">ভিডিও লোড করতে সমস্যা হয়েছে।</div>`;
             }
