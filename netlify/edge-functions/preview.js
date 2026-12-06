@@ -1,4 +1,3 @@
-
 const FIREBASE_DB_URL = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app/videos.json";
 
 export default async (request, context) => {
@@ -18,7 +17,7 @@ export default async (request, context) => {
     if (!video) return response;
 
     let html = await response.text();
-    const safeTitle = video.title.replace(/"/g, "&quot;");
+    const safeTitle = (video.title || "🎬 Watch Exclusive Video").replace(/"/g, "&quot;");
 
     html = html
       .replace(/<meta property="og:title" content=".*?"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
