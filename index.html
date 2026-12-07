@@ -50,7 +50,24 @@
       overflow-x: hidden;
     }
 
-    /* Sticky Top Navbar - ওপরে কেটে যাওয়া রোধ করবে */
+    /* লক অবস্থায় পুরো হোমপেজ ব্লার ও স্ক্রল লক থাকবে */
+    body.is-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #appContent {
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    body.is-locked #appContent {
+      filter: blur(10px) brightness(0.65);
+      pointer-events: none;
+      user-select: none;
+      transform: scale(1.01);
+    }
+
+    /* Sticky Top Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -112,6 +129,7 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-secondary);
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .status-pill.unlocked {
@@ -249,11 +267,6 @@
       font-size: 13px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
     }
 
     .search-icon {
@@ -296,7 +309,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -345,7 +358,6 @@
       top: 8px;
       right: 8px;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
       color: #fff;
       font-size: 10px;
       font-weight: 800;
@@ -392,12 +404,13 @@
       white-space: nowrap;
     }
 
-    /* Unlock Modal */
+    /* Fullscreen Blur Gate Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(9, 11, 16, 0.45);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 999;
       display: none;
       align-items: center;
@@ -411,13 +424,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 360px;
-      background: #131824;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 22px;
-      padding: 24px 20px;
+      max-width: 365px;
+      background: rgba(19, 24, 36, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 28px 22px 24px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
       animation: popUp 0.25s ease;
     }
 
@@ -427,43 +440,48 @@
     }
 
     .modal-icon {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 14px auto;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(59, 130, 246, 0.2));
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px auto;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(59, 130, 246, 0.18));
       border: 1px solid rgba(245, 158, 11, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 28px;
     }
 
     .modal-box h3 {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
     }
 
     .modal-box p {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
 
     .unlock-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4f8ef7, #5b7cfa);
       color: #fff;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px var(--accent-glow);
-      margin-bottom: 10px;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.98);
     }
 
     .unlock-btn:disabled {
@@ -471,17 +489,6 @@
       cursor: wait;
     }
 
-    .cancel-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-
-    /* Loader & Empty State */
     .loader-wrap {
       text-align: center;
       padding: 50px 20px;
@@ -504,71 +511,73 @@
     }
   </style>
 </head>
-<body>
+<body class="is-locked">
 
-  <!-- Top Sticky Header -->
-  <header class="navbar">
-    <div class="brand">
-      <div class="brand-logo">▶</div>
-      <div class="brand-info">
-        <h1>Viral Video Hub</h1>
-        <span>HD Streaming Portal</span>
+  <!-- ঝাপসা হতে যাওয়া মূল হোমপেজ প্রিভিউ -->
+  <div id="appContent">
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-logo">▶</div>
+        <div class="brand-info">
+          <h1>Viral Video Hub</h1>
+          <span>HD Streaming Portal</span>
+        </div>
       </div>
-    </div>
-    <div id="accessBadge" class="status-pill locked">🔒 24h Locked</div>
-  </header>
+      <div id="accessBadge" class="status-pill locked">🔒 24h Locked</div>
+    </header>
 
-  <main class="container">
-    <!-- Spotlight Section (যখন নির্দিষ্ট ?v= লিংক থেকে আসবে) -->
-    <section id="spotlightSection" class="spotlight-section">
+    <main class="container">
+      <!-- Spotlight Section -->
+      <section id="spotlightSection" class="spotlight-section">
+        <div class="section-label">
+          <span>🔥 Selected Video</span>
+        </div>
+        <div id="spotlightCard" class="spotlight-card"></div>
+      </section>
+
+      <!-- Search & Sort Controls -->
+      <div class="controls-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search video number or ID..." />
+        </div>
+        <button id="sortBtn" class="sort-btn">⬇ Newest</button>
+      </div>
+
       <div class="section-label">
-        <span>🔥 Selected Video</span>
+        <span>📺 All Exclusive Videos</span>
+        <span id="videoCounter">0 Videos</span>
       </div>
-      <div id="spotlightCard" class="spotlight-card"></div>
-    </section>
 
-    <!-- Search & Sort Controls -->
-    <div class="controls-bar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Search video number or ID..." />
+      <!-- Video List Grid -->
+      <div id="videoGrid" class="video-grid">
+        <div class="loader-wrap" style="grid-column: 1 / -1;">
+          <div class="spinner"></div>
+          Loading exclusive videos...
+        </div>
       </div>
-      <button id="sortBtn" class="sort-btn">⬇ Newest</button>
-    </div>
+    </main>
+  </div>
 
-    <div class="section-label">
-      <span>📺 All Exclusive Videos</span>
-      <span id="videoCounter">0 Videos</span>
-    </div>
-
-    <!-- Video List Grid -->
-    <div id="videoGrid" class="video-grid">
-      <div class="loader-wrap" style="grid-column: 1 / -1;">
-        <div class="spinner"></div>
-        Loading exclusive videos...
-      </div>
-    </div>
-  </main>
-
-  <!-- 24-Hour Unlock Modal -->
-  <div id="unlockModal" class="modal-backdrop">
+  <!-- সাইটে ঢোকামাত্রই সামনে আসা Unlock Popup -->
+  <div id="unlockModal" class="modal-backdrop active">
     <div class="modal-box">
       <div class="modal-icon">🔓</div>
       <h3>Unlock 24-Hour VIP Access</h3>
       <p>একটি ছোট স্পন্সর বিজ্ঞাপন দেখে আগামী <b>২৪ ঘণ্টার জন্য</b> সবগুলো ভিডিও আনলিমিটেড ফ্রি-তে আনলক করুন।</p>
       <button id="confirmUnlockBtn" class="unlock-btn">▶ Watch Ad & Unlock Now</button>
-      <button id="closeModalBtn" class="cancel-btn">Cancel</button>
     </div>
   </div>
 
   <script>
-    // ১. ভিডিও রেকর্ড করার জন্য ?reset=1 দিলে ২৪ ঘণ্টার আনলক ক্লিয়ার হবে
+    // ১. ?reset=1 থাকলে ২৪ ঘণ্টার আনলক ক্লিয়ার হবে
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("reset") === "1") {
       localStorage.clear();
+      sessionStorage.clear();
     }
 
-    // ২. Telegram Mini App ইনিশিয়ালাইজ ও ওপরে কেটে যাওয়া ফিক্স
+    // ২. Telegram Mini App ইনিশিয়ালাইজ ও হেডার পজিশন ফিক্স
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
@@ -579,35 +588,53 @@
 
     // ৩. কনফিগারেশন
     const FIREBASE_DB_URL = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app/videos.json";
-    const DIRECT_AD_LINK = ""; // যদি Adsterra/Monetag Direct Link দিতে চান, এখানে বসাতে পারেন
+    const DIRECT_AD_LINK = ""; // Adsterra বা Monetag Direct Link থাকলে এখানে বসান
     const UNLOCK_KEY = "vip_unlocked_until";
-    const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টা
+    const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
 
     let allVideos = [];
     let sortNewestFirst = true;
-    let pendingVideoUrl = null;
 
-    // ২৪ ঘণ্টা আনলক চেক ফাংশন
     function isUnlocked() {
       const expiry = Number(localStorage.getItem(UNLOCK_KEY) || 0);
       return Date.now() < expiry;
     }
 
-    function updateAccessBadge() {
+    // লক বা আনলক স্টেট অনুযায়ী ব্লার ও পপ-আপ নিয়ন্ত্রণ
+    function syncLockState() {
       const badge = document.getElementById("accessBadge");
+      const modal = document.getElementById("unlockModal");
       const expiry = Number(localStorage.getItem(UNLOCK_KEY) || 0);
       const remaining = expiry - Date.now();
 
       if (remaining > 0) {
+        // আনলক অবস্থা: ব্লার সরে যাবে এবং পপ-আপ বন্ধ হবে
+        document.body.classList.remove("is-locked");
+        modal.classList.remove("active");
+
         const hrs = Math.floor(remaining / (1000 * 60 * 60));
         const mins = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
         badge.className = "status-pill unlocked";
         badge.textContent = `🔓 VIP (${hrs}h ${mins}m)`;
       } else {
+        // লক অবস্থা: হোমপেজ ব্লার থাকবে এবং পপ-আপ সামনে দেখাবে
+        document.body.classList.add("is-locked");
+        modal.classList.add("active");
+
         badge.className = "status-pill locked";
         badge.textContent = "🔒 24h Locked";
       }
     }
+
+    // ডানপাশের "🔓 VIP" ব্যাজে ক্লিক করলে টেস্ট বা রেকর্ডিংয়ের জন্য সাথে সাথে আবার লক হবে
+    document.getElementById("accessBadge").addEventListener("click", () => {
+      if (isUnlocked()) {
+        localStorage.removeItem(UNLOCK_KEY);
+        localStorage.clear();
+        syncLockState();
+        renderVideos();
+      }
+    });
 
     function formatTimeAgo(unixSec) {
       if (!unixSec) return "Recently added";
@@ -636,22 +663,20 @@
     }
 
     function handleVideoClick(videoLink) {
-      if (isUnlocked()) {
-        openVideoLink(videoLink);
+      if (!isUnlocked()) {
+        syncLockState();
         return;
       }
-      pendingVideoUrl = videoLink;
-      document.getElementById("unlockModal").classList.add("active");
+      openVideoLink(videoLink);
     }
 
-    // আনলক বাটন ক্লিক হ্যান্ডলার
+    // পপ-আপের Watch Ad & Unlock Now বাটন ক্লিক
     document.getElementById("confirmUnlockBtn").addEventListener("click", async function () {
       const btn = this;
       btn.disabled = true;
       btn.textContent = "⏳ Verifying Ad...";
 
       try {
-        // যদি Monetag Rewarded SDK ফাংশন থাকে তবে সেটি কল হবে
         const sdkFn = Object.keys(window).find((k) => k.startsWith("show_"));
         if (sdkFn && typeof window[sdkFn] === "function") {
           await window[sdkFn]();
@@ -662,28 +687,15 @@
           await new Promise((r) => setTimeout(r, 1500));
         }
 
-        // ২৪ ঘণ্টার জন্য আনলক সেভ করা
         localStorage.setItem(UNLOCK_KEY, String(Date.now() + UNLOCK_DURATION_MS));
-        updateAccessBadge();
+        syncLockState();
         renderVideos();
-
-        document.getElementById("unlockModal").classList.remove("active");
-        if (pendingVideoUrl) {
-          const target = pendingVideoUrl;
-          pendingVideoUrl = null;
-          openVideoLink(target);
-        }
       } catch (err) {
         alert("Ad completed হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
       } finally {
         btn.disabled = false;
         btn.textContent = "▶ Watch Ad & Unlock Now";
       }
-    });
-
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("unlockModal").classList.remove("active");
-      pendingVideoUrl = null;
     });
 
     function renderSpotlight(targetId) {
@@ -780,8 +792,8 @@
       renderVideos();
     });
 
-    updateAccessBadge();
-    setInterval(updateAccessBadge, 60000);
+    syncLockState();
+    setInterval(syncLockState, 60000);
     loadVideos();
   </script>
 </body>
