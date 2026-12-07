@@ -16,9 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Monetag Rewarded Interstitial SDK (আপনার Zone ID থাকলে এখানে বসাতে পারেন) -->
-  <!-- <script src='//niphaumeenses.net/vignette.min.js' data-zone='YOUR_ZONE_ID' data-sdk='show_YOUR_ZONE_ID'></script> -->
-
   <style>
     :root {
       --bg-primary: #090b10;
@@ -50,7 +47,6 @@
       overflow-x: hidden;
     }
 
-    /* লক অবস্থায় পুরো হোমপেজ ব্লার ও স্ক্রল লক থাকবে */
     body.is-locked {
       overflow: hidden;
       height: 100vh;
@@ -150,7 +146,7 @@
       padding: 16px;
     }
 
-    /* Featured / Shared Video Spotlight Card */
+    /* Spotlight Card */
     .spotlight-section {
       margin-bottom: 22px;
       display: none;
@@ -243,7 +239,7 @@
       white-space: nowrap;
     }
 
-    /* Filter & Stats Bar */
+    /* Controls Bar */
     .controls-bar {
       display: flex;
       align-items: center;
@@ -513,7 +509,6 @@
 </head>
 <body class="is-locked">
 
-  <!-- ঝাপসা হতে যাওয়া মূল হোমপেজ প্রিভিউ -->
   <div id="appContent">
     <header class="navbar">
       <div class="brand">
@@ -559,7 +554,7 @@
     </main>
   </div>
 
-  <!-- সাইটে ঢোকামাত্রই সামনে আসা Unlock Popup -->
+  <!-- Unlock Popup -->
   <div id="unlockModal" class="modal-backdrop active">
     <div class="modal-box">
       <div class="modal-icon">🔓</div>
@@ -570,14 +565,12 @@
   </div>
 
   <script>
-    // ১. ?reset=1 থাকলে ২৪ ঘণ্টার আনলক ক্লিয়ার হবে
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get("reset") === "1") {
       localStorage.clear();
       sessionStorage.clear();
     }
 
-    // ২. Telegram Mini App ইনিশিয়ালাইজ ও হেডার পজিশন ফিক্স
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
@@ -586,12 +579,13 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor("#090b10");
     }
 
-    // ৩. কনফিগারেশন
-    const FIREBASE_DB_URL = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app/videos.json";
-    const DIRECT_AD_LINK = ""; // Adsterra বা Monetag Direct Link থাকলে এখানে বসান
+    const FIREBASE_BASE = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_VIDEOS_URL = `${FIREBASE_BASE}/videos.json`;
+    const FIREBASE_SETTINGS_URL = `${FIREBASE_BASE}/settings.json`;
     const UNLOCK_KEY = "vip_unlocked_until";
     const UNLOCK_DURATION_MS = 24 * 60 * 60 * 1000;
 
+    let dynamicAdLink = "";
     let allVideos = [];
     let sortNewestFirst = true;
 
@@ -600,7 +594,6 @@
       return Date.now() < expiry;
     }
 
-    // লক বা আনলক স্টেট অনুযায়ী ব্লার ও পপ-আপ নিয়ন্ত্রণ
     function syncLockState() {
       const badge = document.getElementById("accessBadge");
       const modal = document.getElementById("unlockModal");
@@ -608,7 +601,6 @@
       const remaining = expiry - Date.now();
 
       if (remaining > 0) {
-        // আনলক অবস্থা: ব্লার সরে যাবে এবং পপ-আপ বন্ধ হবে
         document.body.classList.remove("is-locked");
         modal.classList.remove("active");
 
@@ -617,7 +609,6 @@
         badge.className = "status-pill unlocked";
         badge.textContent = `🔓 VIP (${hrs}h ${mins}m)`;
       } else {
-        // লক অবস্থা: হোমপেজ ব্লার থাকবে এবং পপ-আপ সামনে দেখাবে
         document.body.classList.add("is-locked");
         modal.classList.add("active");
 
@@ -626,7 +617,7 @@
       }
     }
 
-    // ডানপাশের "🔓 VIP" ব্যাজে ক্লিক করলে টেস্ট বা রেকর্ডিংয়ের জন্য সাথে সাথে আবার লক হবে
+    // VIP ব্যাজে ক্লিক করলে সাথে সাথে রিসেট হবে
     document.getElementById("accessBadge").addEventListener("click", () => {
       if (isUnlocked()) {
         localStorage.removeItem(UNLOCK_KEY);
@@ -654,7 +645,7 @@
       return url;
     }
 
-    function openVideoLink(link) {
+    function openExternalUrl(link) {
       if (tg && tg.openLink) {
         tg.openLink(link);
       } else {
@@ -667,22 +658,38 @@
         syncLockState();
         return;
       }
-      openVideoLink(videoLink);
+      openExternalUrl(videoLink);
     }
 
-    // পপ-আপের Watch Ad & Unlock Now বাটন ক্লিক
+    // বট থেকে সেট করা অ্যাড লিংক লোড করা
+    async function loadSettings() {
+      try {
+        const res = await fetch(FIREBASE_SETTINGS_URL);
+        const data = await res.json();
+        if (data && typeof data === "object" && data.ad_link) {
+          dynamicAdLink = data.ad_link.trim();
+        }
+      } catch (e) {
+        console.log("Settings load error:", e);
+      }
+    }
+
+    // Watch Ad & Unlock Now বাটন ক্লিক
     document.getElementById("confirmUnlockBtn").addEventListener("click", async function () {
       const btn = this;
       btn.disabled = true;
-      btn.textContent = "⏳ Verifying Ad...";
+      btn.textContent = "⏳ Opening Ad...";
 
       try {
-        const sdkFn = Object.keys(window).find((k) => k.startsWith("show_"));
-        if (sdkFn && typeof window[sdkFn] === "function") {
-          await window[sdkFn]();
-        } else if (DIRECT_AD_LINK) {
-          openVideoLink(DIRECT_AD_LINK);
-          await new Promise((r) => setTimeout(r, 3000));
+        // যদি লেটেস্ট অ্যাড লিংক এখনো না এসে থাকে তবে আরেকবার চেক করা
+        if (!dynamicAdLink) {
+          await loadSettings();
+        }
+
+        if (dynamicAdLink) {
+          openExternalUrl(dynamicAdLink);
+          btn.textContent = "⏳ Verifying Ad (5s)...";
+          await new Promise((r) => setTimeout(r, 5000));
         } else {
           await new Promise((r) => setTimeout(r, 1500));
         }
@@ -691,7 +698,7 @@
         syncLockState();
         renderVideos();
       } catch (err) {
-        alert("Ad completed হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
+        alert("সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
       } finally {
         btn.disabled = false;
         btn.textContent = "▶ Watch Ad & Unlock Now";
@@ -772,7 +779,7 @@
 
     async function loadVideos() {
       try {
-        const res = await fetch(FIREBASE_DB_URL);
+        const res = await fetch(FIREBASE_VIDEOS_URL);
         const data = await res.json();
         if (data && typeof data === "object") {
           allVideos = Object.values(data).filter((item) => item && item.link);
@@ -794,6 +801,7 @@
 
     syncLockState();
     setInterval(syncLockState, 60000);
+    loadSettings();
     loadVideos();
   </script>
 </body>
