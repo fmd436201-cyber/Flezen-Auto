@@ -44,12 +44,14 @@ export default async (request, context) => {
     const video = videos.find((item) => String(item.id) === String(videoId));
     if (!video) return response;
 
-    // পুরনো workers.dev লিংক থাকলেও অটোমেটিক নিজের ডোমেইনের লিংকে কনভার্ট হবে
     let thumbUrl = video.thumbnail || "";
     if (thumbUrl.includes("workers.dev/")) {
       const extractedId = thumbUrl.split("workers.dev/")[1];
       thumbUrl = `${url.origin}/thumb/${extractedId}.jpg`;
     }
+
+    // টেলিগ্রামের বড় কার্ডের জন্য ছবিটিকে ফ্রি CDN দিয়ে 1280x720 HD সাইজে রূপান্তর
+    const hdThumbUrl = `https://wsrv.nl/?url=${encodeURIComponent(thumbUrl)}&w=1280&h=720&fit=cover&output=jpg`;
 
     let html = await response.text();
     const safeTitle = (video.title || "🎬 Watch Exclusive Video").replace(/"/g, "&quot;");
@@ -58,7 +60,7 @@ export default async (request, context) => {
       .replace(/<meta property="og:title" content=".*?"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
       .replace(
         /<meta property="og:image" content=".*?"\s*\/?>/i,
-        `<meta property="og:image" content="${thumbUrl}" />\n    <meta property="og:image:type" content="image/jpeg" />\n    <meta property="og:image:width" content="1280" />\n    <meta property="og:image:height" content="720" />\n    <meta name="twitter:card" content="summary_large_image" />`
+        `<meta property="og:image" content="${hdThumbUrl}" />\n    <meta property="og:image:type" content="image/jpeg" />\n    <meta property="og:image:width" content="1280" />\n    <meta property="og:image:height" content="720" />\n    <meta name="twitter:card" content="summary_large_image" />`
       )
       .replace(/<title>.*?<\/title>/i, `<title>${safeTitle}</title>`);
 
