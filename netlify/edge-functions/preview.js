@@ -21,7 +21,10 @@ export default async (request, context) => {
 
     html = html
       .replace(/<meta property="og:title" content=".*?"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
-      .replace(/<meta property="og:image" content=".*?"\s*\/?>/i, `<meta property="og:image" content="${video.thumbnail}" />`)
+      .replace(
+        /<meta property="og:image" content=".*?"\s*\/?>/i,
+        `<meta property="og:image" content="${video.thumbnail}" />\n    <meta property="og:image:width" content="1280" />\n    <meta property="og:image:height" content="720" />\n    <meta name="twitter:card" content="summary_large_image" />`
+      )
       .replace(/<title>.*?<\/title>/i, `<title>${safeTitle}</title>`);
 
     return new Response(html, {
