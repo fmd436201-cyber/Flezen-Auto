@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Viral Video Hub</title>
-    <meta property="og:title" content="🎬 Watch Exclusive Viral Videos" />
+    <meta property="og:title" content="🎬 Watch Exclusive Video" />
     <meta property="og:description" content="Click to open Mini App and watch full video!" />
     <meta property="og:image" content="https://via.placeholder.com/640x360/090d16/38bdf8?text=Viral+Video+Hub" />
+    <meta name="twitter:card" content="summary_large_image" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,10 +196,10 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(6, 9, 19, 0.85);
+            background: rgba(6, 9, 19, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            padding: 14px 16px;
+            padding: 16px;
             border-bottom: 1px solid var(--border-glass);
             margin-bottom: 16px;
             display: flex;
@@ -516,7 +517,14 @@
                     return;
                 }
 
-                let videos = Object.values(data).sort((a, b) => b.created_at - a.created_at);
+                let videos = Object.values(data)
+                    .filter(v => v && typeof v.link === 'string' && v.link.startsWith('http'))
+                    .sort((a, b) => b.created_at - a.created_at);
+
+                if (videos.length === 0) {
+                    container.innerHTML = `<div class="empty-state">এখনো কোনো বৈধ ভিডিও আপলোড করা হয়নি।</div>`;
+                    return;
+                }
 
                 if (targetVideoId) {
                     const targetIndex = videos.findIndex(v => String(v.id) === String(targetVideoId));
@@ -529,11 +537,15 @@
 
                 container.innerHTML = "";
                 videos.forEach(video => {
+                    const safeThumb = (typeof video.thumbnail === 'string' && video.thumbnail.startsWith('http'))
+                        ? video.thumbnail
+                        : 'https://via.placeholder.com/640x360/0f172a/38bdf8?text=Video+Preview';
+
                     container.innerHTML += `
                         <div class="video-card ${video.isTarget ? 'highlighted' : ''}">
                             ${video.isTarget ? '<div class="selected-banner">⭐ আপনি এই ভিডিওটি সিলেক্ট করেছেন</div>' : ''}
                             <a href="${video.link}" target="_blank" class="thumb-wrap">
-                                <img src="${video.thumbnail}" alt="Video Thumbnail" loading="lazy">
+                                <img src="${safeThumb}" alt="Video Thumbnail" loading="lazy">
                                 <div class="thumb-overlay">
                                     <div class="center-play-icon">
                                         <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
