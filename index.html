@@ -6,7 +6,7 @@
   <title>🎬 Watch Exclusive Video</title>
   <meta property="og:title" content="🎬 Watch Exclusive Video" />
   <meta property="og:description" content="Click to open Mini App and watch full HD video!" />
-  <meta property="og:image" content="https://flezen-auto.netlify.app/default-thumb.jpg" />
+  <meta property="og:image" content="https://new-viral-link-27.netlify.app/default-thumb.jpg" />
 
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -579,6 +579,7 @@
       if (tg.setBackgroundColor) tg.setBackgroundColor("#090b10");
     }
 
+    const CURRENT_ORIGIN = window.location.origin || "https://new-viral-link-27.netlify.app";
     const FIREBASE_BASE = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FIREBASE_VIDEOS_URL = `${FIREBASE_BASE}/videos.json`;
     const FIREBASE_SETTINGS_URL = `${FIREBASE_BASE}/settings.json`;
@@ -640,9 +641,10 @@
       if (!url) return "https://placehold.co/640x360/161b28/94a3b8?text=Video+Preview";
       if (url.includes("workers.dev/")) {
         const fileId = url.split("workers.dev/")[1];
-        return `https://flezen-auto.netlify.app/thumb/${fileId}.jpg`;
+        return `${CURRENT_ORIGIN}/thumb/${fileId}.jpg`;
       }
-      return url;
+      // পুরনো যেকোনো netlify ডোমেইন থাকলে বর্তমান নতুন ডোমেইনে রূপান্তর করবে
+      return url.replace(/https?:\/\/[^/]+\.netlify\.app/i, CURRENT_ORIGIN);
     }
 
     function openExternalUrl(link) {
@@ -661,7 +663,6 @@
       openExternalUrl(videoLink);
     }
 
-    // বট থেকে সেট করা অ্যাড লিংক লোড করা
     async function loadSettings() {
       try {
         const res = await fetch(FIREBASE_SETTINGS_URL);
@@ -674,14 +675,12 @@
       }
     }
 
-    // Watch Ad & Unlock Now বাটন ক্লিক
     document.getElementById("confirmUnlockBtn").addEventListener("click", async function () {
       const btn = this;
       btn.disabled = true;
       btn.textContent = "⏳ Opening Ad...";
 
       try {
-        // যদি লেটেস্ট অ্যাড লিংক এখনো না এসে থাকে তবে আরেকবার চেক করা
         if (!dynamicAdLink) {
           await loadSettings();
         }
