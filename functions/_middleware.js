@@ -1,4 +1,3 @@
-
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
@@ -33,17 +32,21 @@ export async function onRequest(context) {
     if (!thumbUrl) return response;
 
     let html = await response.text();
-    html = html.replace(/<meta[^>]+property=["']og:image["'][^>]*>/gi, "");
-    html = html.replace(/<meta[^>]+property=["']og:title["'][^>]*>/gi, "");
-    html = html.replace(/<meta[^>]+name=["']twitter:image["'][^>]*>/gi, "");
-    html = html.replace(/<meta[^>]+name=["']twitter:card["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+property=["']og:[^"']+["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+name=["']twitter:[^"']+["'][^>]*>/gi, "");
 
     const ogTags = `
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Viral Video Hub" />
   <meta property="og:title" content="${videoTitle}" />
+  <meta property="og:description" content="Click to open Mini App and watch full HD video!" />
   <meta property="og:image" content="${thumbUrl}" />
   <meta property="og:image:secure_url" content="${thumbUrl}" />
   <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${videoTitle}" />
   <meta name="twitter:image" content="${thumbUrl}" />
 </head>`;
 
