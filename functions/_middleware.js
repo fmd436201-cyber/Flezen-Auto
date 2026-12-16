@@ -31,8 +31,8 @@ export async function onRequest(context) {
 
     if (!rawThumbUrl) return response;
 
-    // দুই পাশ কালো না রেখে পুরো 1280x720 কার্ড জুড়ে ছবি ফিট করা (উপরের অংশ ঠিক রেখে)
-    const thumbUrl = `https://wsrv.nl/?url=${encodeURIComponent(rawThumbUrl)}&w=1280&h=720&fit=cover&a=top&output=jpg&q=85`;
+    // দুই পাশ কালো না রেখে পুরো 1280x720 কার্ড জুড়ে ছবি জুম-ফিট করা
+    const thumbUrl = `https://wsrv.nl/?url=${encodeURIComponent(rawThumbUrl)}&w=1280&h=720&fit=cover&a=top&output=jpg&q=85&v=2`;
 
     let html = await response.text();
     html = html.replace(/<meta[^>]+property=["']og:[^"']+["'][^>]*>/gi, "");
