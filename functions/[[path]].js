@@ -3,7 +3,6 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const videoId = url.searchParams.get("v");
 
-  // মূল স্ট্যাটিক index.html রেসপন্স নেওয়া
   const response = await next();
   const contentType = response.headers.get("content-type") || "";
   if (!videoId || !contentType.includes("text/html")) {
@@ -20,35 +19,44 @@ export async function onRequest(context) {
     if (data && typeof data === "object") {
       const found = Object.values(data).find((v) => v && String(v.id) === String(videoId));
       if (found) {
-        if (found.thumbnail) thumbUrl = found.thumbnail;
+        if (found.thumbnail) {
+          const match = String(found.thumbnail).match(/\/thumb\/([^/.]+)\.jpg/i);
+          thumbUrl = match
+            ? `https://fragrant-field-4e70.fmd436201.workers.dev/thumb/${match[1]}.jpg`
+            : found.thumbnail;
+        }
         if (found.title) videoTitle = found.title;
       }
     }
 
     if (!thumbUrl) return response;
 
-    // HTML-এর og:image ও og:title ডাইনামিকভাবে পরিবর্তন করা
     let html = await response.text();
-    html = html.replace(
-      /<meta property="og:image" content="[^"]*"\s*\/?>/i,
-      `<meta property="og:image" content="${thumbUrl}" />`
-    );
-    html = html.replace(
-      /<meta property="og:title" content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${videoTitle}" />`
-    );
 
-    // Twitter/Telegram বড় প্রিভিউ কার্ডের জন্য summary_large_image যোগ করা
-    if (!html.includes("twitter:card")) {
-      html = html.replace(
-        "</head>",
-        `  <meta name="twitter:card" content="summary_large_image" />\n  <meta name="twitter:image" content="${thumbUrl}" />\n</head>`
-      );
-    }
+    // আগের যেকোনো og:image, og:title বা twitter:image ট্যাগ থাকলে পরিষ্কার করা
+    html = html.replace(/<meta[^>]+property=["']og:image["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+property=["']og:title["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+name=["']twitter:image["'][^>]*>/gi, "");
+    html = html.replace(/<meta[^>]+name=["']twitter:card["'][^>]*>/gi, "");
+
+    // সরাসরি </head>-এর আগে নতুন মেটা ট্যাগ বসানো
+    const ogTags = `
+  <meta property="og:title" content="${videoTitle}" />
+  <meta property="og:image" content="${thumbUrl}" />
+  <meta property="og:image:secure_url" content="${thumbUrl}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${thumbUrl}" />
+</head>`;
+
+    html = html.replace(/<\/head>/i, ogTags);
+
+    const newHeaders = new Headers(response.headers);
+    newHeaders.delete("content-length");
 
     return new Response(html, {
       status: response.status,
-      headers: response.headers,
+      headers: newHeaders,
     });
   } catch (e) {
     return response;
