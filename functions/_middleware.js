@@ -13,7 +13,7 @@ export async function onRequest(context) {
     const firebaseUrl = "https://flezen-auto-default-rtdb.asia-southeast1.firebasedatabase.app/videos.json";
     const data = await fetch(firebaseUrl).then((r) => r.json());
 
-    let thumbUrl = "";
+    let rawThumbUrl = "";
     let videoTitle = "🎬 Watch Exclusive Video";
 
     if (data && typeof data === "object") {
@@ -21,7 +21,7 @@ export async function onRequest(context) {
       if (found) {
         if (found.thumbnail) {
           const match = String(found.thumbnail).match(/\/thumb\/([^/.]+)\.jpg/i);
-          thumbUrl = match
+          rawThumbUrl = match
             ? `https://fragrant-field-4e70.fmd436201.workers.dev/thumb/${match[1]}.jpg`
             : found.thumbnail;
         }
@@ -29,7 +29,10 @@ export async function onRequest(context) {
       }
     }
 
-    if (!thumbUrl) return response;
+    if (!rawThumbUrl) return response;
+
+    // ছোট বা বর্গাকার ছবিকে 1280x720 (16:9) ল্যান্ডস্কেপ ব্যানারে রূপান্তর
+    const thumbUrl = `https://wsrv.nl/?url=${encodeURIComponent(rawThumbUrl)}&w=1280&h=720&fit=contain&bg=black&output=jpg&q=85`;
 
     let html = await response.text();
     html = html.replace(/<meta[^>]+property=["']og:[^"']+["'][^>]*>/gi, "");
@@ -37,6 +40,7 @@ export async function onRequest(context) {
 
     const ogTags = `
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="${request.url}" />
   <meta property="og:site_name" content="Viral Video Hub" />
   <meta property="og:title" content="${videoTitle}" />
   <meta property="og:description" content="Click to open Mini App and watch full HD video!" />
